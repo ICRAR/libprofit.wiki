@@ -3,6 +3,7 @@
  * Add optimized convolution for finesampling case
  * Brute-force OpenCL convolution can use some associative math to speed up further – I have a kind-of-working prototype in a local branch
  * The brute-force associative CPU convolver can still also use some love, probably using SIMD instructions in available platforms. We can also study using float instead of double types during convolution.
+ * Using float values instead of doubles is also an option that could be studied for the FFT convolvers.
  * The radial profile profile evaluation can probably be improved, specially during subsampling
    * One easy thing to do is to calculate the val and testval using double2/float2 types to probably execute them in parallel
    * A better understanding of what each kernel is actually doing would be great.
