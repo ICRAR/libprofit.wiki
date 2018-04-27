@@ -2,15 +2,14 @@
 
  * Add optimized convolution for finesampling case
  * Brute-force OpenCL convolution can use some associative math to speed up further – I have a kind-of-working prototype in a local branch
+ * The brute-force associative CPU convolver can still also use some love, probably using SIMD instructions in available platforms. We can also study using float instead of double types during convolution.
  * The radial profile profile evaluation can probably be improved, specially during subsampling
    * One easy thing to do is to calculate the val and testval using double2/float2 types to probably execute them in parallel
+   * A better understanding of what each kernel is actually doing would be great.
    * I should also think whether organizing this nicely in work groups would bring any benefit
    * Probably a nicer handling of the memory buffers would benefit us...
  * Add Dan's mythical FFT optimization.
    * Dan already added some R/C++ code that does this, it simply needs to be ported, in theory
- * Implement on-disk OpenCL kernel cache.
-   * Study which version/extensions are required for this so it is implemented correctly.
-   * Currently working on a local branch, a bit more of testing needed
  * Better implement skinny ellipses. There is a whole mail thread discussion with Dan about this.
 
 # Done
@@ -21,6 +20,7 @@
   * The FFTW wisdom is tread-enablement-dependent, and therefore we basically need to maintain to wisdom files.
 Alongside this I created a new "profit home" directory concept, which is $HOME/.profit by default but can be something else via an environment variable.
 * Include Dan's improvements to the brokenexp profile – both double and float versions, including my latest patches on ProFit
+ * Implement on-disk OpenCL kernel cache. First iteration released in 1.7.0, *should* work, but we'd need some feedback from our users.
 
 # Cancelled
 
