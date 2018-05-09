@@ -15,13 +15,15 @@
 
 # Done
 
-* Add finesampling support
+* Add finesampling support in 1.7.0
+  * And the "return finesampled" option in 1.7.1
 * Use Dan's R2C/C2R transformations instead of the C2C transformations to implement convolution. This saves up memory and time!
 * Implement FFTW wisdom storage
   * The FFTW wisdom is tread-enablement-dependent, and therefore we basically need to maintain to wisdom files.
 Alongside this I created a new "profit home" directory concept, which is $HOME/.profit by default but can be something else via an environment variable.
 * Include Dan's improvements to the brokenexp profile – both double and float versions, including my latest patches on ProFit
  * Implement on-disk OpenCL kernel cache. First iteration released in 1.7.0, *should* work, but we'd need some feedback from our users.
+* Returning uncropped image from convolvers
 
 # Cancelled
 
